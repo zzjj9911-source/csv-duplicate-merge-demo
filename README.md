@@ -1,5 +1,7 @@
 # Same customer emailed twice? Merge duplicates by rule, not by exact match
 
+> Free preview on ~20 rows before you pay anything — $50 fixed per file up to 5,000 rows: https://contra.com/s/NgXRY7FW-same-customer-emailed-twice-i-merge-duplicates-free-preview
+
 Export files often list the same notification 2–3 times: different email capitalization, stray spaces, three phone formats. Exact-match dedupe misses all of it, so customers get the same "shipped" / "payment failed" notice twice.
 
 This repo is a reproducible demo on fictional data:
