@@ -12,4 +12,7 @@ Send ~20 rows: mask names if you like; keep emails as-is or hash both sides the 
 ## What does the full cleanup cost?
 $50 fixed for one file up to 5,000 rows, delivered within 24 hours of receiving the file and confirming the merge rule. Payment stays in platform escrow and is released after you check the clean file. Larger or messier files are quoted upfront.
 
-Disclosure: this is a paid service, offered here: https://contra.com/s/NgXRY7FW-same-customer-emailed-twice-i-merge-duplicates-free-preview
+## Can I just run it myself?
+Yes — the offline CSV Duplicate Merger Kit is $19, runs on your computer, and your data is never uploaded. Unlike this free single-sample demo script, the kit lets you choose the merge key (email, sku, or order_id,notification_type,email) and includes three sample files, three blank templates, and a copy-paste quickstart for Windows/macOS/Linux: https://contra.com/products/LrOOe0ny-csv-duplicate-merger-kit-customer-and-order-exports-offline
+
+Disclosure: this is a paid product and a paid service. Done-for-you service: https://contra.com/s/NgXRY7FW-same-customer-emailed-twice-i-merge-duplicates-free-preview
