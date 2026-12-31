@@ -1,0 +1,10 @@
+order_id,customer_name,email,phone,notification_type,message,status,amount_usd,first_seen,last_seen,occurrences_merged
+ORD-1001,Alice Smith,alice@example.com,+15550101001,shipped,Your order has shipped!,delivered,49.00,2026-12-30T09:00:00,2026-12-30T09:05:00,3
+ORD-1002,Bob Jones,bob@example.com,+15550101002,payment_failed,Payment failed - please retry,sent,120.50,2026-12-30T10:00:00,2026-12-30T10:02:00,2
+ORD-1003,Carol Lee,carol@example.com,+15550101003,delivered,Your order was delivered,sent,25.99,2026-12-30T11:00:00,2026-12-30T11:00:00,2
+ORD-1004,Dan Kim,dan@example.com,+15550101004,shipped,Your order has shipped,sent,75.00,2026-12-30T12:00:00,2026-12-30T12:00:00,1
+ORD-1005,Eve Brown,eve@example.com,+15550101005,refund_issued,Refund issued to your card.,delivered,30.00,2026-12-30T13:00:00,2026-12-30T13:03:00,3
+ORD-1006,Frank Wu,frank@example.com,+15550101006,shipped,Your order has shipped,sent,89.99,2026-12-30T14:00:00,2026-12-30T14:00:00,2
+ORD-1007,Grace Park,grace@example.com,+15550101007,payment_received,Payment received - thank you,sent,150.00,2026-12-30T15:00:00,2026-12-30T15:00:00,1
+ORD-1008,Heidi Ross,heidi@example.com,+15550101008,delivered,Your order was delivered,delivered,42.25,2026-12-30T16:00:00,2026-12-30T16:04:00,2
+ORD-1010,Ivan Petrov,ivan@example.com,+15550101010,shipped,Your order has shipped,sent,64.00,2026-12-30T18:00:00,2026-12-30T18:00:00,1

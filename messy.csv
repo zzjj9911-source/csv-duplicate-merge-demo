@@ -1,0 +1,19 @@
+order_id,customer_name,email,phone,notification_type,message,sent_at,status,amount_usd
+ORD-1001,Alice Smith, Alice@Example.com ,+1 (555) 010-1001,shipped,Your order has shipped,2026-12-30T09:00:00,sent,49.00
+ORD-1001,Alice Smith,alice@example.com,+1 555 010 1001,shipped,Your order has shipped,2026-12-30T09:01:00,sent,49.00
+ ord-1001 ,Alice Smith,ALICE@EXAMPLE.COM,5550101001, shipped ,Your order has shipped!,2026-12-30T09:05:00,delivered,49.00
+ORD-1002,Bob Jones,bob@example.com,+1 (555) 010-1002,payment_failed,Payment failed - please retry,2026-12-30T10:00:00,sent,120.50
+ORD-1002,Bob Jones, bob@example.com ,+1 555 010 1002,payment_failed,Payment failed - please retry,2026-12-30T10:02:00,sent,120.50
+ORD-1003,Carol Lee,carol@example.com,+1 (555) 010-1003,delivered,Your order was delivered,2026-12-30T11:00:00,sent,25.99
+ORD-1003,Carol Lee,carol@example.com,+1 (555) 010-1003,delivered,Your order was delivered,2026-12-30T11:00:00,sent,25.99
+ORD-1004,Dan Kim,dan@example.com,+1 (555) 010-1004,shipped,Your order has shipped,2026-12-30T12:00:00,sent,75.00
+ORD-1005,Eve Brown,eve@example.com,+1 (555) 010-1005,refund_issued,Refund issued to your card,2026-12-30T13:00:00,sent,30.00
+ORD-1005,Eve Brown,EVE@example.com,+1 555 010 1005,refund_issued,Refund issued to your card,2026-12-30T13:01:00,sent,30.00
+ORD-1005,Eve Brown,eve@example.com,5550101005,refund_issued,Refund issued to your card.,2026-12-30T13:03:00,delivered,30.00
+ORD-1006,Frank Wu,frank@example.com,+1 (555) 010-1006,shipped,Your order has shipped,2026-12-30T14:00:00,sent,89.99
+ORD-1006,Frank Wu,frank@example.com,+1 (555) 010-1006,shipped,Your order has shipped,2026-12-30T14:00:00,sent,89.99
+ORD-1007,Grace Park,grace@example.com,+1 (555) 010-1007,payment_received,Payment received - thank you,2026-12-30T15:00:00,sent,150.00
+ORD-1008,Heidi Ross,heidi@example.com,+1 (555) 010-1008,delivered,Your order was delivered,2026-12-30T16:00:00,sent,42.25
+ORD-1008,Heidi Ross, heidi@example.com ,+1 555 010 1008,delivered,Your order was delivered,2026-12-30T16:04:00,delivered,42.25
+ORD-1009,No Email,,+1 (555) 010-1009,shipped,Your order has shipped,2026-12-30T17:00:00,sent,19.99
+ORD-1010,Ivan Petrov,ivan@example.com,+1 (555) 010-1010,shipped,Your order has shipped,2026-12-30T18:00:00,sent,64.00
