@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Offline CSV Duplicate Checker — SKU, Email, Order ID</title>
+<meta name="description" content="Check a CSV for duplicate SKUs, emails, handles or order IDs locally in your browser. Your file is never uploaded.">
+<style>
+:root{color-scheme:light dark;--bg:#f7f7fb;--card:#fff;--text:#171724;--muted:#626278;--line:#dedee9;--accent:#6d28d9;--accent2:#ede9fe;--good:#047857}
+@media(prefers-color-scheme:dark){:root{--bg:#111118;--card:#1b1b26;--text:#f4f4f8;--muted:#aaaabe;--line:#343444;--accent:#a78bfa;--accent2:#2b2145;--good:#34d399}}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:40px 20px 64px}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:10px 0 14px}.lead{font-size:19px;color:var(--muted);max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:24px 0;box-shadow:0 12px 36px rgba(20,20,50,.07)}
+.drop{border:2px dashed var(--accent);background:var(--accent2);border-radius:16px;padding:30px;text-align:center;cursor:pointer}.drop.drag{outline:4px solid var(--accent)}
+button,.cta{display:inline-block;border:0;border-radius:999px;padding:12px 20px;background:var(--accent);color:#fff;font-weight:800;text-decoration:none;cursor:pointer;font-size:16px}
+button.secondary{background:transparent;color:var(--accent);border:2px solid var(--accent)}select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.stat{border:1px solid var(--line);border-radius:14px;padding:16px}.stat b{display:block;font-size:32px}.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top;word-break:break-word}
+.hidden{display:none}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.privacy{color:var(--good);font-weight:700}code{background:var(--accent2);padding:2px 6px;border-radius:6px}
+footer{color:var(--muted);font-size:14px;margin-top:36px}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Free · Offline · No signup</p>
+<h1>Find duplicate SKUs, emails and order IDs in your CSV</h1>
+<p class="lead">Drop in a Shopify, WooCommerce, customer or order export. This checker normalizes capitalization and stray spaces, then shows which keys repeat and on which rows.</p>
+<p class="privacy">Private by design: your file is processed locally in this browser tab and is never uploaded.</p>
+
+<section class="card">
+<div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a CSV file">
+<strong>Drop your CSV here</strong><br><span class="muted">or click to choose a file</span>
+<input id="file" type="file" accept=".csv,text/csv" class="hidden">
+</div>
+<div class="actions"><button id="sample" class="secondary" type="button">Try the fictional sample</button></div>
+<p id="status" class="muted" aria-live="polite"></p>
+<div id="controls" class="hidden">
+<label for="keyColumn"><strong>Duplicate key column</strong></label>
+<select id="keyColumn"></select>
+<p class="muted">Auto-detected from headers such as <code>sku</code>, <code>email</code>, <code>handle</code> or <code>order_id</code>. You can change it and the report updates instantly.</p>
+</div>
+</section>
+
+<section id="results" class="card hidden" aria-live="polite">
+<h2>Duplicate report</h2>
+<div class="grid">
+<div class="stat"><span class="muted">Data rows</span><b id="rowCount">0</b></div>
+<div class="stat"><span class="muted">Unique keys</span><b id="uniqueCount">0</b></div>
+<div class="stat"><span class="muted">Duplicate groups</span><b id="groupCount">0</b></div>
+<div class="stat"><span class="muted">Extra duplicate rows</span><b id="extraCount">0</b></div>
+</div>
+<p id="verdict"></p>
+<div class="actions"><button id="download" type="button">Download duplicate report CSV</button></div>
+<div id="tableWrap"></div>
+</section>
+
+<section class="card">
+<h2>Need the cleaned file, not just the report?</h2>
+<p>The free checker finds repeats. The paid offline kit merges duplicates by a rule you choose — email, SKU, or a composite key — flags broken rows instead of deleting them, and keeps your data on your own computer.</p>
+<div class="actions">
+<a class="cta" href="https://contra.com/products/LrOOe0ny-csv-duplicate-merger-kit-customer-and-order-exports-offline">Get the $19 offline kit</a>
+<a class="cta" href="https://contra.com/s/NgXRY7FW-same-customer-emailed-twice-i-merge-duplicates-free-preview">Done-for-you cleanup — $50 fixed</a>
+</div>
+<p class="muted">Done-for-you starts with a free preview on about 20 rows before you pay. One file up to 5,000 rows, delivered within 24 hours of receiving the file and confirming the merge rule.</p>
+</section>
+
+<footer>Disclosure: this free checker is maintained by the seller of the linked kit and cleanup service. No sales or review claims are made.</footer>
+</main>
+<script>
+function parseCSV(text){
+  const rows=[];let row=[],cell='',quoted=false;
+  text=String(text).replace(/^\uFEFF/,'');
+  for(let i=0;i<text.length;i++){
+    const ch=text[i],next=text[i+1];
+    if(quoted){
+      if(ch==='"'&&next==='"'){cell+='"';i++;}
+      else if(ch==='"'){quoted=false;}
+      else cell+=ch;
+    }else if(ch==='"'){quoted=true;}
+    else if(ch===','){row.push(cell);cell='';}
+    else if(ch==='\n'){row.push(cell);rows.push(row);row=[];cell='';}
+    else if(ch!=='\r'){cell+=ch;}
+  }
+  if(cell!==''||row.length){row.push(cell);rows.push(row);}
+  return rows.filter(r=>r.some(c=>String(c).trim()!==''));
+}
+function normalizeKey(value){return String(value??'').trim().toLowerCase().replace(/\s+/g,' ');}
+function analyzeDuplicates(rows,keyIndex){
+  const groups=new Map();let blankKeys=0;
+  rows.forEach((row,i)=>{
+    const raw=String(row[keyIndex]??'');const key=normalizeKey(raw);
+    if(!key){blankKeys++;return;}
+    if(!groups.has(key))groups.set(key,{key,values:new Set(),rows:[]});
+    const g=groups.get(key);g.values.add(raw);g.rows.push(i+2);
+  });
+  const duplicates=[...groups.values()].filter(g=>g.rows.length>1).sort((a,b)=>b.rows.length-a.rows.length||a.key.localeCompare(b.key));
+  return{rowCount:rows.length,uniqueCount:groups.size,blankKeys,duplicates,extraRows:duplicates.reduce((n,g)=>n+g.rows.length-1,0)};
+}
+function detectKeyColumn(headers){
+  const wanted=['variant sku','sku','email','customer email','handle','url handle','order_id','order id','order number','id'];
+  const normalized=headers.map(h=>normalizeKey(h));
+  for(const name of wanted){const i=normalized.indexOf(name);if(i>=0)return i;}
+  const partial=normalized.findIndex(h=>/(sku|email|handle|order)/.test(h));
+  return partial>=0?partial:0;
+}
+function csvEscape(value){const s=String(value??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+if(typeof module!=='undefined')module.exports={parseCSV,normalizeKey,analyzeDuplicates,detectKeyColumn};
+
+if(typeof document!=='undefined'){
+  const $=id=>document.getElementById(id);
+  let headers=[],dataRows=[],lastReport=null,lastKeyName='';
+  const sampleCSV='order_id,email,sku,status\n1001,Alice@Example.com,SKU-1,shipped\n1002,alice@example.com,SKU-2,shipped\n1003,bob@example.com,SKU-1,paid\n1004, carol@example.com ,SKU-3,paid\n1005,carol@example.com,SKU-4,paid\n1006,,SKU-5,paid\n';
+  function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function render(){
+    const idx=Number($('keyColumn').value);lastKeyName=headers[idx]||'key';
+    lastReport=analyzeDuplicates(dataRows,idx);
+    $('rowCount').textContent=lastReport.rowCount;
+    $('uniqueCount').textContent=lastReport.uniqueCount;
+    $('groupCount').textContent=lastReport.duplicates.length;
+    $('extraCount').textContent=lastReport.extraRows;
+    $('verdict').textContent=lastReport.duplicates.length
+      ? `Found ${lastReport.duplicates.length} duplicate group(s) in “${lastKeyName}”, covering ${lastReport.extraRows} extra row(s). Blank keys: ${lastReport.blankKeys}.`
+      : `No duplicate “${lastKeyName}” values found. Blank keys: ${lastReport.blankKeys}.`;
+    $('tableWrap').innerHTML=lastReport.duplicates.length
+      ? '<table><thead><tr><th>Normalized key</th><th>Seen as</th><th>Count</th><th>CSV rows</th></tr></thead><tbody>'+
+        lastReport.duplicates.slice(0,100).map(g=>`<tr><td>${escapeHTML(g.key)}</td><td>${escapeHTML([...g.values].join(' | '))}</td><td>${g.rows.length}</td><td>${g.rows.join(', ')}</td></tr>`).join('')+
+        '</tbody></table>'+(lastReport.duplicates.length>100?'<p class="muted">Showing first 100 groups. Download the report for all groups.</p>':'')
+      : '';
+    $('results').classList.remove('hidden');
+  }
+  function loadText(text,name){
+    const rows=parseCSV(text);
+    if(rows.length<2){$('status').textContent='That file needs a header row and at least one data row.';return;}
+    headers=rows[0].map((h,i)=>String(h).trim()||`Column ${i+1}`);dataRows=rows.slice(1);
+    $('keyColumn').innerHTML=headers.map((h,i)=>`<option value="${i}">${escapeHTML(h)}</option>`).join('');
+    $('keyColumn').value=detectKeyColumn(headers);
+    $('controls').classList.remove('hidden');
+    $('status').textContent=`Loaded ${name}: ${dataRows.length} data rows. Nothing was uploaded.`;
+    render();
+  }
+  async function loadFile(file){if(file)loadText(await file.text(),file.name);}
+  $('drop').addEventListener('click',()=>$('file').click());
+  $('drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')$('file').click();});
+  $('file').addEventListener('change',e=>loadFile(e.target.files[0]));
+  ['dragenter','dragover'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('drag');}));
+  ['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('drag');}));
+  $('drop').addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+  $('sample').addEventListener('click',()=>loadText(sampleCSV,'fictional sample'));
+  $('keyColumn').addEventListener('change',render);
+  $('download').addEventListener('click',()=>{
+    if(!lastReport)return;
+    const lines=[['key_column','normalized_key','seen_as','count','csv_rows'].join(',')];
+    lastReport.duplicates.forEach(g=>lines.push([lastKeyName,g.key,[...g.values].join(' | '),g.rows.length,g.rows.join(' ')].map(csvEscape).join(',')));
+    const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));
+    const a=document.createElement('a');a.href=url;a.download='duplicate-report.csv';a.click();URL.revokeObjectURL(url);
+  });
+}
+</script>
+</body>
+</html>
