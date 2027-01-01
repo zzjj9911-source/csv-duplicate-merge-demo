@@ -1,5 +1,6 @@
 # Same customer emailed twice? Merge duplicates by rule, not by exact match
 
+> Free offline duplicate checker (runs in your browser, no upload): https://zzjj9911-source.github.io/csv-duplicate-merge-demo/
 > Run it on your own file offline — CSV Duplicate Merger Kit, $19: https://contra.com/products/LrOOe0ny-csv-duplicate-merger-kit-customer-and-order-exports-offline
 
 Export files often list the same notification 2–3 times: different email capitalization, stray spaces, three phone formats. Exact-match dedupe misses all of it, so customers get the same "shipped" / "payment failed" notice twice.
